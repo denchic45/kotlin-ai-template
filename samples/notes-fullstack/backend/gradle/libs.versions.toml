@@ -1,0 +1,124 @@
+[versions]
+kotlin = "2.5.0"
+exposed = "1.6.2"
+jooby = "4.6.0"
+koin-bom = "4.2.2"
+logback = "1.6.10"
+ktor = "3.6.3"
+serialization = "1.13.0"
+junit = "6.1.3"
+flyway = "13.15.0"
+testcontainers = "2.0.5"
+
+[libraries]
+# Kotlin
+kotlinx-serialization = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
+
+# Jooby
+jooby-bom = { group = "io.jooby", name = "jooby-bom", version.ref = "jooby" }
+jooby-undertow = { group = "io.jooby", name = "jooby-undertow" }
+jooby-kotlin = { group = "io.jooby", name = "jooby-kotlin" }
+jooby-netty = { group = "io.jooby", name = "jooby-netty" }
+jooby-quartz = { group = "io.jooby", name = "jooby-quartz" }
+
+# Koin
+koin-bom = { module = "io.insert-koin:koin-bom", version.ref = "koin-bom" }
+koin-core = { module = "io.insert-koin:koin-core" }
+koin-ktor = { module = "io.insert-koin:koin-ktor" }
+koin-logger-slf4j = { module = "io.insert-koin:koin-logger-slf4j" }
+
+# Exposed
+exposed-core = { module = "org.jetbrains.exposed:exposed-core", version.ref = "exposed" }
+exposed-dao = { module = "org.jetbrains.exposed:exposed-dao", version.ref = "exposed" }
+exposed-r2dbc = { module = "org.jetbrains.exposed:exposed-r2dbc", version.ref = "exposed" }
+exposed-jdbc = { module = "org.jetbrains.exposed:exposed-jdbc", version.ref = "exposed" }
+exposed-java-time = { module = "org.jetbrains.exposed:exposed-java-time", version.ref = "exposed" }
+exposed-kotlin-datetime = { module = "org.jetbrains.exposed:exposed-kotlin-datetime", version.ref = "exposed" }
+exposed-json = { module = "org.jetbrains.exposed:exposed-json", version.ref = "exposed" }
+
+# Database Utils
+postgresql = { group = "org.postgresql", name = "postgresql", version = "42.7.15" }
+h2 = { module = "com.h2database:h2", version = "2.6.260" }
+hikaricp = { group = "com.zaxxer", name = "HikariCP", version = "7.1.0" }
+flyway-core = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
+flyway-database-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
+
+# Ktor Client
+ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
+ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
+ktor-client-serialization = { module = "io.ktor:ktor-client-serialization", version.ref = "ktor" }
+ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
+ktor-client-logging = { module = "io.ktor:ktor-client-logging", version.ref = "ktor" }
+
+# Ktor Server
+ktor-server-core = { module = "io.ktor:ktor-server-core", version.ref = "ktor" }
+ktor-server-netty = { module = "io.ktor:ktor-server-netty", version.ref = "ktor" }
+ktor-server-auth = { module = "io.ktor:ktor-server-auth", version.ref = "ktor" }
+ktor-server-auth-jwt = { module = "io.ktor:ktor-server-auth-jwt", version.ref = "ktor" }
+ktor-server-content-negotiation = { module = "io.ktor:ktor-server-content-negotiation", version.ref = "ktor" }
+ktor-server-status-pages = { module = "io.ktor:ktor-server-status-pages", version.ref = "ktor" }
+ktor-server-call-logging = { module = "io.ktor:ktor-server-call-logging", version.ref = "ktor" }
+ktor-server-cors = { module = "io.ktor:ktor-server-cors", version.ref = "ktor" }
+ktor-server-partial-content = { module = "io.ktor:ktor-server-partial-content", version.ref = "ktor" }
+ktor-server-config-yaml = { module = "io.ktor:ktor-server-config-yaml", version.ref = "ktor" }
+ktor-server-routing-openapi = { module = "io.ktor:ktor-server-routing-openapi", version.ref = "ktor" }
+ktor-server-swagger = { module = "io.ktor:ktor-server-swagger", version.ref = "ktor" }
+ktor-server-openapi = { module = "io.ktor:ktor-server-openapi", version.ref = "ktor" }
+ktor-server-test-host = { module = "io.ktor:ktor-server-test-host", version.ref = "ktor" }
+
+# Logging
+logback-classic = { group = "ch.qos.logback", name = "logback-classic", version.ref = "logback" }
+kotlin-logging = { module = "io.github.oshai:kotlin-logging-jvm", version = "8.0.7" }
+
+# Auth & Config
+java-jwt = { module = "com.auth0:java-jwt", version = "4.6.2" }
+typesafe-config = { module = "com.typesafe:config", version = "1.4.3" }
+
+common = { module = "com.denchic45.template:common" }
+
+# Testing
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junit" }
+testcontainers = { module = "org.testcontainers:testcontainers", version.ref = "testcontainers" }
+testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql", version.ref = "testcontainers" }
+testcontainers-junit-jupiter = { module = "org.testcontainers:testcontainers-junit-jupiter", version.ref = "testcontainers" }
+
+[bundles]
+jooby = [
+    "jooby-undertow",
+    "jooby-kotlin",
+    "jooby-netty",
+    "jooby-quartz"
+]
+
+exposed = [
+    "exposed-core",
+    "exposed-dao",
+    "exposed-r2dbc",
+    "exposed-jdbc",
+    "exposed-java-time",
+    "exposed-kotlin-datetime",
+    "exposed-json"
+]
+
+ktor = [
+    "ktor-client-okhttp",
+    "ktor-client-content-negotiation",
+    "ktor-client-serialization",
+    "ktor-serialization-kotlinx-json",
+    "ktor-client-logging"
+]
+
+flyway = [
+    "flyway-core",
+    "flyway-database-postgresql"
+]
+
+testcontainers-postgresql = [
+    "testcontainers",
+    "testcontainers-postgresql",
+    "testcontainers-junit-jupiter"
+]
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

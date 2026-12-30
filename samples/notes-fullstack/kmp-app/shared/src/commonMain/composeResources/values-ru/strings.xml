@@ -1,0 +1,278 @@
+<resources>
+    <!-- Common Errors -->
+    <string name="common_error_no_connection_title">Проблемы со связью</string>
+    <string name="common_error_no_connection_msg">Проверьте интернет-соединение</string>
+    <string name="common_error_timeout_title">Время ожидания истекло</string>
+    <string name="common_error_timeout_msg">Сервер отвечает слишком долго</string>
+    <string name="common_error_unknown_title">Произошла ошибка</string>
+    <string name="common_error_unknown_msg">Что-то пошло не так</string>
+    <string name="common_error_internal_server_title">Ошибка сервера</string>
+    <string name="common_error_internal_server_msg">Внутренняя ошибка сервера. Попробуйте позже</string>
+    <string name="common_error_not_found_title">Ничего не найдено</string>
+    <string name="common_error_not_found_msg">Ресурс не найден</string>
+    <string name="common_error_bad_request_title">Ошибка во введенных данных</string>
+    <string name="common_error_bad_request_msg">Проверьте правильность заполнения полей</string>
+    <string name="common_error_invalid_request_title">Неверный запрос</string>
+    <string name="common_error_invalid_request_msg">Запрос содержит некорректные данные</string>
+    <string name="common_error_unprocessable_entity_title">Ошибка обработки</string>
+    <string name="common_error_unprocessable_entity_msg">Не удалось обработать операцию</string>
+    <string name="common_error_bad_gateway_title">Сервер недоступен</string>
+    <string name="common_error_bad_gateway_msg">Сервер временно недоступен</string>
+    <string name="common_error_loading_title">Ошибка загрузки</string>
+    <string name="common_error_bad_request_format">Ошибка в запросе: %1$s</string>
+    <string name="common_error_unknown_code_format">Произошла непредвиденная ошибка (Код: %1$d)</string>
+
+    <!-- Failure / Auth prompt -->
+    <string name="failure_unauthorized_description">Откройте доступ к функциям приложения</string>
+
+    <!-- Overlay Images -->
+    <string name="overlay_image_counter">%1$d из %2$d</string>
+
+    <!-- Navigation -->
+    <string name="common_nav_auth">Авторизация</string>
+    <string name="common_nav_notes">Заметки</string>
+    <string name="common_nav_projects">Проекты</string>
+    <string name="common_nav_tags">Теги</string>
+
+    <!-- Auth Feature -->
+    <string name="auth_title">Авторизация</string>
+    <string name="auth_subtitle">Введите почту и пароль для входа</string>
+    <string name="auth_email_label">Email</string>
+    <string name="auth_password_label">Пароль</string>
+    <string name="auth_email_placeholder">example@domain.com</string>
+    <string name="auth_email_error_empty">Введите адрес электронной почты</string>
+    <string name="auth_email_error_invalid">Некорректный формат email</string>
+    <string name="auth_password_error_empty">Введите пароль</string>
+    <string name="auth_password_error_short">Пароль должен содержать не менее 6 символов</string>
+    <string name="auth_action_toggle_password_visibility">Переключить видимость пароля</string>
+    <string name="auth_error_title">Ошибка авторизации</string>
+    <string name="auth_error_unauthorized_msg">Для выполнения этого действия требуется авторизация</string>
+    <string name="auth_error_credentials_msg">Неверный логин или пароль</string>
+    <string name="auth_error_session_expired_msg">Ошибка авторизации. Пожалуйста, перезайдите в приложение</string>
+    <string name="auth_action_login">Войти</string>
+    <string name="auth_no_account_prompt">Нет аккаунта?</string>
+    <string name="auth_action_register">Зарегистрироваться</string>
+
+    <!-- Register Feature -->
+    <string name="register_title">Регистрация</string>
+    <string name="register_subtitle">Создайте аккаунт для продолжения</string>
+    <string name="register_nickname_label">Псевдоним</string>
+    <string name="register_nickname_placeholder">username</string>
+    <string name="register_nickname_error_empty">Введите никнейм</string>
+    <string name="register_confirm_password_label">Повторите пароль</string>
+    <string name="register_confirm_password_error_empty">Повторите пароль</string>
+    <string name="register_confirm_password_error_mismatch">Пароли не совпадают</string>
+    <string name="register_already_have_account_prompt">Уже есть аккаунт?</string>
+    <string name="register_action_login">Войти</string>
+    <string name="register_action_submit">Зарегистрироваться</string>
+
+    <!-- User Feature -->
+    <string name="user_error_title">Ошибка аккаунта</string>
+    <string name="user_error_not_found_title">Пользователь не найден</string>
+    <string name="user_error_not_found_msg">Возможно данного пользователя не существует, либо он был удален</string>
+    <string name="user_error_email_already_in_use_msg">Такая почта уже используется</string>
+
+    <!-- Home Feature -->
+    <string name="home_search_placeholder">Поиск заметок</string>
+    <string name="home_search_results_placeholder">Результаты поиска будут здесь</string>
+    <string name="home_filter_reminders">Напоминания</string>
+    <string name="home_filter_has_reminder">Есть напоминание</string>
+    <string name="home_action_sort">Сортировка</string>
+    <string name="home_action_clear_context">Сбросить контекст</string>
+    <string name="home_action_clear_reminder">Сбросить фильтр напоминаний</string>
+    <string name="home_action_remove_tag">Удалить тег</string>
+    <string name="home_action_select_context">Выбор списка</string>
+    <string name="home_action_select_tags">Выбор тегов</string>
+    <string name="home_action_create_note">Создать заметку</string>
+    <string name="home_empty_not_found_title">Ничего не найдено</string>
+    <string name="home_empty_not_found_description">Попробуйте изменить или сбросить фильтры</string>
+    <string name="home_empty_title">Заметок пока нет</string>
+    <string name="home_empty_description">Создайте свою первую заметку</string>
+
+    <!-- Notes Feature -->
+    <string name="notes_section_pinned">Закреплённые</string>
+    <string name="notes_section_others">Остальные</string>
+    <string name="note_action_pin">Закрепить</string>
+    <string name="note_action_unpin">Открепить</string>
+    <string name="note_action_add_reminder">Добавить напоминание</string>
+    <string name="note_action_edit_reminder">Изменить напоминание</string>
+    <string name="note_action_delete">Удалить заметку</string>
+    <string name="note_action_restore">Восстановить</string>
+    <string name="note_action_delete_forever">Удалить навсегда</string>
+    <string name="note_restored_toast">Заметка восстановлена</string>
+    <string name="note_deleted_forever_toast">Заметка удалена навсегда</string>
+    <string name="note_delete_forever_dialog_title">Удалить заметку навсегда?</string>
+    <string name="note_delete_forever_dialog_text">Заметка будет удалена без возможности восстановления.</string>
+    <string name="note_action_archive">Архивировать</string>
+    <string name="note_action_unarchive">Разархивировать</string>
+    <string name="note_archived_toast">Заметка перемещена в архив</string>
+    <string name="note_unarchived_toast">Заметка восстановлена из архива</string>
+    <string name="note_action_project">Проект</string>
+    <string name="note_action_tags">Теги</string>
+    <string name="note_delete_dialog_title">Удалить заметку?</string>
+    <string name="note_delete_dialog_text">Вы уверены, что хотите удалить эту заметку? Это действие нельзя отменить.</string>
+    <string name="note_delete_dialog_confirm">Удалить</string>
+    <string name="note_more_title">Действия с заметкой</string>
+    <string name="note_add_attachment_title">Добавить вложение</string>
+    <string name="note_attachment_take_photo">Сделать снимок</string>
+    <string name="note_attachment_add_image">Добавить фотографию</string>
+    <string name="note_attachment_record_audio">Записать аудио</string>
+    <string name="note_empty_placeholder">Пустая заметка</string>
+    <string name="note_editor_title_placeholder">Заголовок</string>
+    <string name="note_editor_content_placeholder">Заметка</string>
+    <string name="note_editor_saved_toast">Заметка сохранена</string>
+    <string name="note_editor_action_undo">Отменить</string>
+    <string name="note_editor_action_redo">Повторить</string>
+    <string name="note_editor_action_styles">Стили</string>
+    <string name="note_editor_action_formatting">Форматирование текста</string>
+
+    <!-- Context Picker -->
+    <string name="context_picker_title">Выбор списка</string>
+    <string name="context_picker_inbox">Входящие</string>
+    <string name="context_picker_all_notes">Все заметки</string>
+    <string name="context_picker_archive">Архив</string>
+    <string name="context_picker_trash">Корзина</string>
+    <string name="project_error_not_found">Проект не найден</string>
+    <string name="project_deleted_success">Проект успешно удалён</string>
+
+    <!-- Project Picker -->
+    <string name="project_picker_title">Выбор проекта</string>
+    <string name="project_picker_none">Без проекта</string>
+    <string name="project_picker_empty">Проектов пока нет</string>
+    <string name="project_picker_add">Добавить проект</string>
+
+    <!-- Project Editor -->
+    <string name="project_editor_create_title">Новый проект</string>
+    <string name="project_editor_edit_title">Редактировать проект</string>
+    <string name="project_editor_name_label">Название</string>
+    <string name="project_editor_name_placeholder">Введите название проекта</string>
+    <string name="project_editor_name_error_empty">Введите название проекта</string>
+    <string name="project_editor_description_label">Описание</string>
+    <string name="project_editor_description_placeholder">Необязательное описание</string>
+    <string name="project_editor_action_create">Создать</string>
+    <string name="project_editor_action_save">Сохранить</string>
+    <string name="project_editor_action_delete">Удалить</string>
+    <string name="project_editor_delete_dialog_title">Удалить проект?</string>
+    <string name="project_editor_delete_dialog_text">Вы уверены, что хотите удалить этот проект? Это действие нельзя отменить.</string>
+    <string name="project_editor_created_toast">Проект создан</string>
+    <string name="project_editor_updated_toast">Проект обновлён</string>
+    <string name="project_editor_deleted_toast">Проект удалён</string>
+
+    <!-- Tag Picker -->
+    <string name="tag_picker_title">Выбор тегов</string>
+    <string name="tag_picker_add">Добавить тег</string>
+    <string name="tag_picker_search_placeholder">Введите название тега</string>
+    <string name="tag_picker_create_format">Создать тег «%1$s»</string>
+    <string name="tag_picker_empty">Тегов пока нет</string>
+    <string name="tag_picker_not_found">Ничего не найдено</string>
+
+    <!-- Tag Editor -->
+    <string name="tag_editor_create_title">Новый тег</string>
+    <string name="tag_editor_edit_title">Редактировать тег</string>
+    <string name="tag_editor_name_label">Название</string>
+    <string name="tag_editor_name_placeholder">Введите название тега</string>
+    <string name="tag_editor_name_error_empty">Введите название тега</string>
+    <string name="tag_editor_action_create">Создать</string>
+    <string name="tag_editor_action_save">Сохранить</string>
+    <string name="tag_editor_action_delete">Удалить</string>
+    <string name="tag_editor_delete_dialog_title">Удалить тег?</string>
+    <string name="tag_editor_delete_dialog_text">Вы уверены, что хотите удалить этот тег? Это действие нельзя отменить.</string>
+    <string name="tag_editor_created_toast">Тег создан</string>
+    <string name="tag_editor_updated_toast">Тег обновлён</string>
+    <string name="tag_editor_deleted_toast">Тег удалён</string>
+
+    <!-- Reminder Dialog -->
+    <string name="reminder_dialog_title">Напоминание</string>
+    <string name="reminder_dialog_set_time">Укажите время</string>
+    <string name="reminder_dialog_time_title">Выбор времени</string>
+    <string name="reminder_dialog_save">Сохранить</string>
+    <string name="reminder_dialog_remove">Удалить</string>
+
+    <!-- Common Actions -->
+    <string name="common_action_retry">Повторить</string>
+    <string name="common_action_ok">ОК</string>
+    <string name="common_action_cancel">Отмена</string>
+    <string name="common_action_confirm">Подтвердить</string>
+    <string name="common_action_back">Назад</string>
+    <string name="common_action_close">Закрыть</string>
+    <string name="common_action_more">Ещё</string>
+    <string name="common_action_add">Добавить</string>
+    <string name="common_action_edit">Редактировать</string>
+
+    <!-- Permissions & Camera Attachments -->
+    <string name="permission_camera_required_title">Нужно разрешение на камеру</string>
+    <string name="permission_camera_required_msg">Разрешите доступ к камере в настройках приложения, чтобы делать снимки для заметок.</string>
+    <string name="permission_action_open_settings">Открыть настройки</string>
+    <string name="permission_camera_denied_toast">Разрешение на камеру не выдано</string>
+    <string name="note_attachment_remove">Удалить вложение</string>
+    <string name="note_attachment_delete_photo_title">Удалить фото?</string>
+    <string name="note_attachment_delete_audio_title">Удалить аудиозапись?</string>
+    <string name="note_attachment_delete_dialog_text">Это вложение будет удалено без возможности восстановления.</string>
+    <string name="note_attachment_delete_confirm">Удалить</string>
+    <string name="note_attachment_retry">Повторить загрузку</string>
+    <string name="note_attachment_capture_failed_toast">Не удалось сохранить снимок</string>
+    <string name="note_attachment_add_audio">Добавить аудио</string>
+    <string name="note_audio_recording">Запись…</string>
+    <string name="note_audio_stop_and_save">Остановить и сохранить</string>
+    <string name="note_audio_cancel_recording">Отменить запись</string>
+    <string name="note_audio_play">Воспроизвести</string>
+    <string name="note_audio_pause">Пауза</string>
+    <string name="note_audio_record_failed_toast">Не удалось записать аудио</string>
+    <string name="note_audio_playback_failed_toast">Не удалось воспроизвести аудио</string>
+    <string name="note_audio_downloading_toast">Загрузка аудио…</string>
+    <string name="permission_audio_required_title">Нужно разрешение на микрофон</string>
+    <string name="permission_audio_required_msg">Разрешите доступ к микрофону в настройках приложения, чтобы записывать голосовые заметки.</string>
+    <string name="permission_audio_denied_toast">Разрешение на микрофон не выдано</string>
+
+    <!-- Navigation Drawer -->
+    <string name="drawer_profile_default_name">Пользователь</string>
+    <string name="drawer_action_settings">Настройки</string>
+    <string name="drawer_action_logout">Выйти</string>
+    <string name="drawer_logout_dialog_title">Выйти из аккаунта?</string>
+    <string name="drawer_logout_dialog_text">Локальные данные будут очищены, и вам потребуется снова войти в аккаунт.</string>
+    <string name="drawer_logout_dialog_confirm">Выйти</string>
+
+    <!-- Settings Feature -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_theme_title">Тема приложения</string>
+    <string name="settings_theme_system">Системная</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_notifications_title">Уведомления</string>
+    <string name="settings_notifications_subtitle">Напоминания о заметках</string>
+    <string name="settings_notifications_permission_denied">Разрешение на уведомления не выдано</string>
+    <string name="settings_about_title">О приложении</string>
+    <string name="settings_about_version">Версия 1.0.0</string>
+    <string name="settings_about_description">Приложение для заметок с поддержкой проектов, тегов и офлайн-режима.</string>
+    <string name="settings_action_logout">Выйти из аккаунта</string>
+
+    <!-- Common Loading -->
+    <string name="common_loading_long_msg">Требуется больше времени…</string>
+
+    <!-- Date Time -->
+    <string name="common_datetime_today">Сегодня</string>
+    <string name="common_datetime_yesterday">Вчера</string>
+    <string name="common_datetime_tomorrow">Завтра</string>
+    <string name="common_datetime_year_suffix">г.</string>
+
+    <string name="common_datetime_month_1">января</string>
+    <string name="common_datetime_month_2">февраля</string>
+    <string name="common_datetime_month_3">марта</string>
+    <string name="common_datetime_month_4">апреля</string>
+    <string name="common_datetime_month_5">мая</string>
+    <string name="common_datetime_month_6">июня</string>
+    <string name="common_datetime_month_7">июля</string>
+    <string name="common_datetime_month_8">августа</string>
+    <string name="common_datetime_month_9">сентября</string>
+    <string name="common_datetime_month_10">октября</string>
+    <string name="common_datetime_month_11">ноября</string>
+    <string name="common_datetime_month_12">декабря</string>
+
+    <string name="common_datetime_weekday_1">понедельник</string>
+    <string name="common_datetime_weekday_2">вторник</string>
+    <string name="common_datetime_weekday_3">среда</string>
+    <string name="common_datetime_weekday_4">четверг</string>
+    <string name="common_datetime_weekday_5">пятница</string>
+    <string name="common_datetime_weekday_6">суббота</string>
+    <string name="common_datetime_weekday_7">воскресенье</string>
+</resources>

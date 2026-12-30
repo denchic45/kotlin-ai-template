@@ -1,0 +1,6 @@
+-- Flyway migration naming convention: V{version}__{description}.sql (double underscore).
+-- Example: V2__add_users_table.sql
+--
+-- Flyway is the single source of truth for database schema across prod, H2 tests, and Testcontainers.
+-- Never edit an already-applied migration; always add a new versioned file.
+-- Do not rely on Exposed SchemaUtils.create(...) for schema management.

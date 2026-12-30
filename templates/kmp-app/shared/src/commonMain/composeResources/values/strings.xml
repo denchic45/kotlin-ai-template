@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Template</string>
+    <string name="common_action_ok">OK</string>
+    <string name="common_action_cancel">Cancel</string>
+    <string name="common_action_retry">Retry</string>
+    <string name="common_loading_long_msg">Still working…</string>
+    <string name="common_error_unknown_title">Something went wrong</string>
+    <string name="home_title">Template</string>
+    <string name="home_subtitle">Clean Kotlin Multiplatform starter</string>
+    <string name="home_action_toast">Show snackbar</string>
+    <string name="home_action_refresh">Refresh</string>
+    <string name="home_action_error">Simulate error</string>
+    <string name="home_toast_hello">EventHandler is working</string>
+</resources>

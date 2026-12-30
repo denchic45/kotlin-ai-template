@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Template</string>
+    <string name="common_action_ok">ОК</string>
+    <string name="common_action_cancel">Отмена</string>
+    <string name="common_action_retry">Повторить</string>
+    <string name="common_loading_long_msg">Требуется больше времени…</string>
+    <string name="common_error_unknown_title">Что-то пошло не так</string>
+    <string name="home_title">Template</string>
+    <string name="home_subtitle">Чистый стартер Android Compose</string>
+    <string name="home_action_toast">Показать toast</string>
+    <string name="home_action_snackbar">Показать snackbar</string>
+    <string name="home_action_refresh">Обновить</string>
+    <string name="home_action_error">Симулировать ошибку</string>
+    <string name="home_toast_hello">EventHandler работает</string>
+</resources>

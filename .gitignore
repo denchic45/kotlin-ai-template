@@ -1,0 +1,64 @@
+### Gradle & Kotlin ###
+.gradle/
+.kotlin/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+local.properties
+
+### JVM Crash & Heap Dumps ###
+*.hprof
+hs_err_pid*
+replay_pid*
+
+### Secrets & Signing ###
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+
+### Android ###
+captures/
+.cxx/
+.externalNativeBuild/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+### iOS / Xcode ###
+DerivedData/
+xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.hmap
+Pods/
+
+### Backend Runtime & Logs ###
+*.log
+logs/
+data/
+tmp/
+
+### IDEs ###
+.idea/
+*.iml
+*.iws
+*.ipr
+.run/
+.vscode/
+
+### OS & Temp ###
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+.artifacts/
+
+### Local Task Board ###
+tasks/
