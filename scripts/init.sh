@@ -500,9 +500,12 @@ case "$STACK" in
         cat >> "$TARGET_DIR/.gitignore" <<'EOF'
 
 ### Backend Runtime ###
-logs/
-data/
-tmp/
+/logs/
+/data/
+/tmp/
+/backend/logs/
+/backend/data/
+/backend/tmp/
 EOF
         ;;
 esac

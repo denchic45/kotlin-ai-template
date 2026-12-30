@@ -1,0 +1,162 @@
+package com.denchic45.template.data.sync
+
+import arrow.core.left
+import arrow.core.right
+import com.denchic45.template.api.response.ApiResult
+import com.denchic45.template.api.response.EmptyApiResult
+import com.denchic45.template.core.util.SyncLogger
+import com.denchic45.template.core.util.appJson
+import com.denchic45.template.data.RequestResult
+import com.denchic45.template.data.database.AppDatabase
+import com.denchic45.template.data.database.dao.SyncQueueDao
+import com.denchic45.template.data.database.entity.SyncQueueEntity
+import com.denchic45.template.data.database.withTransaction
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.json.Json
+import kotlin.time.Clock
+
+abstract class OfflineEntityHandler<ID : Any, T : Any>(
+    private val database: AppDatabase,
+    private val queueDao: SyncQueueDao
+) {
+    internal var onTriggerSync: (suspend (SyncQueueEntity) -> SyncResult)? = null
+    internal var onCancelDependents: (suspend (parentType: String, parentId: String) -> Unit)? = null
+    internal var onCancelPendingEntity: (suspend (entityType: String, entityId: String) -> Boolean)? = null
+
+    val key: String get() = this::class.simpleName ?: error("Handler must have a name")
+
+    abstract val serializer: KSerializer<T>
+    abstract val idSerializer: KSerializer<ID>
+
+    val json: Json get() = appJson
+
+    fun serialize(data: T): String = json.encodeToString(serializer, data)
+    fun deserialize(content: String): T = json.decodeFromString(serializer, content)
+
+    fun serializeId(id: ID): String = json.encodeToString(idSerializer, id)
+    fun deserializeId(content: String): ID = json.decodeFromString(idSerializer, content)
+
+    fun dependency(id: ID): SyncDependency = SyncDependency(key, serializeId(id))
+
+    open val asyncDelayMs: Long get() = 0L
+
+    /**
+     * When true, deleting an entity automatically cancels and cleans up queued dependent children.
+     * Override to false for soft-delete entities (e.g., moving a note to Trash).
+     */
+    open val cascadeCancelChildrenOnDelete: Boolean = true
+
+    /**
+     * Called INSIDE the database transaction when this entity is cancelled due to parent hard-deletion
+     * or collapsing an unsynced CREATE.
+     */
+    open suspend fun onCascadeDeleteLocal(id: ID) {}
+
+    /**
+     * Called AFTER the database transaction commits (e.g., to remove local files from disk).
+     */
+    open suspend fun onCascadeCleanup(id: ID, content: String) {}
+
+    protected suspend fun execute(
+        id: ID,
+        action: ActionType,
+        data: T,
+        dependsOn: SyncDependency? = null,
+        extraLocalWork: suspend () -> Unit = {}
+    ): RequestResult<T> {
+        val trigger = onTriggerSync ?: error("Handler $key is not registered in SyncManager!")
+
+        val idString = serializeId(id)
+        val now = Clock.System.now().toEpochMilliseconds()
+        val content = if (action != ActionType.DELETE) serialize(data) else ""
+
+        if (action == ActionType.DELETE) {
+            if (cascadeCancelChildrenOnDelete) {
+                onCancelDependents?.invoke(key, idString)
+            }
+            val collapsedUnsyncedCreate = onCancelPendingEntity?.invoke(key, idString) == true
+            if (collapsedUnsyncedCreate) {
+                val serializedForCleanup = serialize(data)
+                database.withTransaction {
+                    extraLocalWork()
+                    onCascadeDeleteLocal(id)
+                }
+                onCascadeCleanup(id, serializedForCleanup)
+                SyncLogger.d { "Collapsed unsynced CREATE on DELETE for $key (id=$idString)" }
+                return data.right()
+            }
+        }
+
+        val syncStatus = when (action) {
+            ActionType.CREATE -> SyncStatus.PENDING_CREATE
+            ActionType.UPDATE -> SyncStatus.PENDING_UPDATE
+            ActionType.DELETE -> SyncStatus.PENDING_DELETE
+        }
+
+        val queueItem = database.withTransaction {
+            extraLocalWork()
+            if (action == ActionType.DELETE) localDelete(id, syncStatus)
+            else localSave(id, data, syncStatus)
+
+            val queueEntity = SyncQueueEntity(
+                entityType = key,
+                entityId = idString,
+                actionType = action,
+                content = content,
+                dependsOnEntityType = dependsOn?.entityType,
+                dependsOnEntityId = dependsOn?.entityId,
+                createdAt = now
+            )
+            val queueId = queueDao.insert(queueEntity)
+            queueEntity.copy(id = queueId)
+        }
+
+        SyncLogger.d { "Enqueued $key ($action, id=$idString, queueId=${queueItem.id}, dependsOn=$dependsOn)" }
+
+        return when (val result = trigger(queueItem)) {
+            is SyncResult.Synced -> data.right()
+            is SyncResult.Queued -> {
+                SyncLogger.d { "Immediate sync queued for $key ($action, id=$idString): ${result.failure}" }
+                data.right()
+            }
+            is SyncResult.Failed -> {
+                SyncLogger.w { "Immediate sync failed for $key ($action, id=$idString): ${result.failure}" }
+                result.failure.left()
+            }
+        }
+    }
+
+    abstract suspend fun localSave(id: ID, data: T, status: SyncStatus)
+    abstract suspend fun localDelete(id: ID, status: SyncStatus)
+
+    abstract suspend fun remoteCreate(id: ID, data: T): ApiResult<T>
+    abstract suspend fun remoteUpdate(id: ID, data: T): ApiResult<T>
+    abstract suspend fun remoteDelete(id: ID): EmptyApiResult
+
+    // --- Public API for Repository ---
+
+    suspend fun create(
+        id: ID,
+        entity: T,
+        dependsOn: SyncDependency? = null,
+        extraLocalWork: suspend () -> Unit = {}
+    ) = execute(id, ActionType.CREATE, entity, dependsOn = dependsOn, extraLocalWork = extraLocalWork)
+
+    suspend fun update(
+        id: ID,
+        entity: T,
+        dependsOn: SyncDependency? = null
+    ) = execute(id, ActionType.UPDATE, entity, dependsOn = dependsOn)
+
+    suspend fun delete(
+        id: ID,
+        entity: T
+    ) = execute(id, ActionType.DELETE, entity)
+
+    suspend fun retry(
+        id: ID,
+        entity: T,
+        action: ActionType = ActionType.CREATE,
+        dependsOn: SyncDependency? = null
+    ) = execute(id, action, entity, dependsOn = dependsOn)
+}

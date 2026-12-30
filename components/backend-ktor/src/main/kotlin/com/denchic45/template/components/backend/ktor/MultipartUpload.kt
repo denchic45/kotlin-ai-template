@@ -53,7 +53,7 @@ context(raise: Raise<E>)
 suspend fun <E> RoutingContext.receiveUploadedFile(
     fieldName: String? = null,
     maxBytes: Long = DEFAULT_MAX_UPLOAD_BYTES,
-    formFieldLimitBytes: Long = maxBytes,
+    formFieldLimitBytes: Long = DEFAULT_FORM_FIELD_LIMIT_BYTES,
     allowedContentTypes: Set<String> = emptySet(),
     onError: (UploadError) -> E,
 ): UploadedFile {

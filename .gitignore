@@ -41,9 +41,9 @@ Pods/
 
 ### Backend Runtime & Logs ###
 *.log
-logs/
-data/
-tmp/
+/logs/
+/data/
+/tmp/
 
 ### IDEs ###
 .idea/
